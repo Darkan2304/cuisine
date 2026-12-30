@@ -61,6 +61,117 @@ html,body{background:radial-gradient(ellipse at 50% 0%,#3b2b43 0,#211a29 43%,#13
 .footer{color:#a99aae}
 .themechoice.active{outline-color:#eadcf1}
 
+
+/* Direction artistique premium — aubergine, lavande fumee et terre cuite patinee */
+:root{
+ --bg:#100d16;--panel:#211a2a;--panel2:#30263a;--ink:#f4eef5;--muted:#b7aabd;
+ --accent:#c8addb;--accent2:#493951;--line:rgba(207,178,222,.22);
+ --wood:#49364b;--terra:#bd8275;--shadow:0 18px 48px rgba(0,0,0,.48)
+}
+html,body{
+ background-color:#100d16!important;
+ background-image:radial-gradient(ellipse at 12% 0%,rgba(112,76,121,.28),transparent 38%),radial-gradient(ellipse at 88% 18%,rgba(128,78,67,.13),transparent 32%),linear-gradient(145deg,#17121e 0%,#100d16 58%,#17111b 100%)!important;
+ color:var(--ink)
+}
+body{padding:24px 24px 36px;letter-spacing:.08px}
+.top{margin-bottom:22px;gap:18px}
+.brand{font-size:11px;letter-spacing:3.2px;color:#b9a9c1}
+.brand strong{color:#d6bce8;letter-spacing:3.8px}
+.datebox,.quickbar,.roundbtn{
+ background:linear-gradient(145deg,rgba(49,39,58,.96),rgba(27,21,34,.98))!important;
+ border:1px solid rgba(211,185,225,.2)!important;
+ box-shadow:0 10px 28px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.055)
+}
+.datebox{border-radius:16px;padding:13px 18px}
+.dateicon{filter:saturate(.7)}
+.weatherMini{border-left-color:rgba(207,178,222,.25)}
+.quickbar{border-radius:15px;padding:7px}
+.quickbar a{color:#ded3e4;letter-spacing:.2px}
+.quickbar a span{filter:saturate(.72);opacity:.92}
+.roundbtn{border-radius:15px;color:#d9c4e7}
+.layout{gap:18px}
+.card{
+ position:relative;
+ background:linear-gradient(155deg,rgba(43,34,53,.98),rgba(25,20,32,.99))!important;
+ border:1px solid rgba(207,178,222,.23)!important;
+ border-radius:21px;
+ box-shadow:0 22px 50px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.055)!important
+}
+.card:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(130deg,rgba(255,255,255,.035),transparent 28%,transparent 72%,rgba(198,160,211,.025));z-index:0}
+.cardhead{position:relative;padding:17px 19px;border-bottom:1px solid rgba(207,178,222,.16)!important}
+.cardhead h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:19px;letter-spacing:.2px}
+.tag{background:rgba(183,146,204,.14)!important;border:1px solid rgba(207,178,222,.24);color:#dec9eb!important;letter-spacing:.7px;text-transform:uppercase;font-size:9px}
+.woodhead{
+ background:linear-gradient(105deg,#382a43 0%,#59435e 48%,#44303f 100%)!important;
+ border-bottom:1px solid rgba(210,172,211,.38)!important;
+ padding:18px 20px
+}
+.woodhead h2{font-family:Georgia,"Times New Roman",serif;font-size:25px;font-weight:normal;font-style:italic;letter-spacing:.25px;text-shadow:0 2px 12px rgba(0,0,0,.38)}
+.chef{font-size:24px;opacity:.86}
+.weeklist{padding:12px 16px 16px}
+.dayrow{gap:11px;padding:10px 0;border-bottom:1px solid rgba(224,204,231,.095)}
+.daypill{border-radius:10px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 5px 12px rgba(0,0,0,.2);font-size:11px;letter-spacing:.35px}
+.mealgroup{gap:8px}
+.mealLine{gap:8px}
+.mealLabel{font-size:9px;letter-spacing:1px;color:#cbb0dd}
+.mealbutton{
+ border:1px solid rgba(207,178,222,.16)!important;
+ border-radius:11px!important;
+ background:linear-gradient(110deg,rgba(67,52,77,.92),rgba(35,28,44,.98))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+ padding:7px 10px
+}
+.mealbutton.selected{border-color:#c8addb!important;box-shadow:0 0 0 1px rgba(200,173,219,.45),0 0 18px rgba(200,173,219,.12)!important}
+.foodthumb{border-radius:9px!important;background:linear-gradient(145deg,#80647f,#3c3048)!important;border:1px solid rgba(216,188,222,.27)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.mealname{font-size:13px;letter-spacing:.1px}
+.arrow{color:#cdb4dd}
+.dayadd{border:1px solid rgba(221,173,158,.55)!important;background:linear-gradient(145deg,#c58b7c,#95615e)!important;box-shadow:0 4px 12px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.2);border-radius:10px}
+.noMeal{background:rgba(255,255,255,.035)!important;border:1px dashed rgba(207,178,222,.24)!important;color:#c7b9cc!important}
+.recipeTop{height:178px;background:radial-gradient(ellipse at 50% 38%,#80627e 0%,#4a3854 48%,#241c2d 100%)!important}
+.recipeTop:after{background:linear-gradient(0deg,rgba(18,13,23,.78),transparent 72%)!important}
+.recipeEmoji{filter:drop-shadow(0 10px 14px rgba(0,0,0,.48))}
+.recipeBody{padding:18px 19px 20px}
+.recipeTitle{font-family:Georgia,"Times New Roman",serif;font-style:normal;font-weight:normal;font-size:27px;line-height:1.15;letter-spacing:-.3px}
+.recipeMeta{color:#b9aabd;letter-spacing:.3px}
+.tabs{background:#17121e;border:1px solid rgba(207,178,222,.13);padding:4px;border-radius:11px}
+.tab{letter-spacing:.4px}
+.tab.active{background:linear-gradient(120deg,#c9addd,#9276a7)!important;color:#211829;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.ingredientList li,.steps li{line-height:1.5;border-bottom-color:rgba(224,204,231,.1)}
+.ingredientList li:before{color:#c6a9d8}
+.stepnum{background:#a97570!important;box-shadow:0 2px 7px rgba(0,0,0,.22)}
+.shopping{padding:14px 18px 18px}
+.shoppingList li{padding:11px 2px;border-bottom-color:rgba(224,204,231,.11);line-height:1.35}
+.check{accent-color:#c6a9d8}
+.addrow input,.libraryTools input,.libraryTools select{
+ background:#17121e!important;border:1px solid rgba(207,178,222,.22)!important;border-radius:10px
+}
+.btn{background:linear-gradient(120deg,#c7a9da,#9879ad)!important;color:#211829!important;box-shadow:0 5px 14px rgba(0,0,0,.2);letter-spacing:.2px}
+.btn.secondary{background:linear-gradient(120deg,#403348,#2c2336)!important;color:#e5d7ed!important;border:1px solid rgba(207,178,222,.23)!important}
+.bottom{gap:18px;margin-top:18px}
+.bottom .card{background:linear-gradient(145deg,#282032,#1c1724)!important}
+.themechoice{border:1px solid rgba(207,178,222,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.themechoice.active{outline:2px solid #d9c2e8;outline-offset:3px}
+.bon{color:#d6bce8!important;text-shadow:0 0 18px rgba(200,173,219,.25);font-size:27px}
+.footer{color:#92839b;letter-spacing:1.2px;text-transform:uppercase;font-size:9px}
+.modalPanel{background:linear-gradient(145deg,#30253a,#1e1828)!important;border:1px solid rgba(207,178,222,.28)!important}
+.modalHead{border-bottom-color:rgba(207,178,222,.18)}
+.modalClose{background:#44344e!important;border-color:rgba(207,178,222,.25)!important}
+.libraryItem{background:linear-gradient(145deg,#30253a,#211a2a)!important;border-color:rgba(207,178,222,.2)!important}
+.libraryPhoto{background:linear-gradient(145deg,#80647f,#33283e)!important}
+.helpContent pre,.helpContent textarea{background:#17121e!important}
+@media(max-width:650px){
+ body{padding:10px 9px 22px}
+ .top{margin-bottom:12px}
+ .layout{gap:12px}
+ .card{border-radius:17px}
+ .cardhead{padding:13px 14px}
+ .woodhead{padding:15px 16px}
+ .weeklist{padding:9px 11px 12px}
+ .recipeTop{height:145px}
+ .recipeBody{padding:15px}
+ .recipeTitle{font-size:24px}
+}
+
 </style>
 </head>
 <body>
