@@ -124,7 +124,7 @@ var name=document.createElement("div");name.className="mealname";name.innerHTML=
 var arrow=document.createElement("div");arrow.className="arrow";arrow.innerHTML="›";
 b.appendChild(thumb);b.appendChild(name);b.appendChild(arrow);
 var add=document.createElement("button");add.className="dayadd";add.type="button";add.title="Choisir ou remplacer le plat du "+dayNames[i];add.setAttribute("aria-label","Choisir un plat pour "+dayNames[i]);add.innerHTML="+";
-add.addEventListener("click",(function(x){return function(){chooseRecipeForDay(x)}})(i));
+add.onclick=(function(x){return function(){chooseRecipeForDay(x)}})(i);add.ontouchend=(function(x){return function(e){if(e&&e.preventDefault)e.preventDefault();chooseRecipeForDay(x);return false}})(i);
 row.appendChild(pill);row.appendChild(b);row.appendChild(add);el.appendChild(row)
 }}
 function drawRecipe(){var n=meals[selected];if(typeof n!=="number"||!recipes[n])n=defaultMeals[selected];var r=recipes[n];document.getElementById("recipeEmoji").innerHTML=r.photo&&/^https:\/\//i.test(r.photo)?'<img src="'+escapeHTML(r.photo)+'" style="max-width:100%;max-height:140px;border-radius:12px" alt="">':escapeHTML(r.emoji||"🍽️");document.getElementById("recipeTitle").innerHTML=escapeHTML(r.name);document.getElementById("recipeMeta").innerHTML="⏱ "+r.time+" · Pour "+r.serves;showRecipeTab(activeTab)}
@@ -149,6 +149,6 @@ function applyTheme(n){var p=themes[n]||themes[0],s=document.documentElement.sty
 function initThemes(){var el=document.getElementById("themes");for(var i=0;i<themes.length;i++){var b=document.createElement("button");b.className="themechoice";b.title=themes[i].name;b.style.background="linear-gradient(135deg,"+themes[i].accent+","+themes[i].bg+" 80%)";b.onclick=(function(n){return function(){applyTheme(n)}})(i);el.appendChild(b)}var n=parseInt(safeGet("cookTheme","0"),10);if(isNaN(n))n=0;applyTheme(n)}
 try{var saved=JSON.parse(safeGet("cookMeals","null"));if(saved&&saved.length===7)meals=saved}catch(e){}
 var savedSelected=parseInt(safeGet("cookSelected","0"),10);if(savedSelected>=0&&savedSelected<7)selected=savedSelected;
-loadCustomRecipes();initThemes();tick();setInterval(tick,1000);drawWeek();drawRecipe();loadItems();var libBtn=document.getElementById("openLibraryButton");if(libBtn)libBtn.addEventListener("click",function(){openLibrary()});refreshWeather();
+loadCustomRecipes();initThemes();tick();setInterval(tick,1000);drawWeek();drawRecipe();loadItems();var libBtn=document.getElementById("openLibraryButton");if(libBtn){libBtn.onclick=function(){openLibrary()};libBtn.ontouchend=function(e){if(e&&e.preventDefault)e.preventDefault();openLibrary();return false}}refreshWeather();
 </script>
 </body></html>
