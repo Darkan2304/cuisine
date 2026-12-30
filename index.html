@@ -123,7 +123,7 @@ if(recipes[n].photo&&/^https:\/\//i.test(recipes[n].photo)){var img=document.cre
 var name=document.createElement("div");name.className="mealname";name.innerHTML=escapeHTML(recipes[n].name);
 var arrow=document.createElement("div");arrow.className="arrow";arrow.innerHTML="›";
 b.appendChild(thumb);b.appendChild(name);b.appendChild(arrow);
-var add=document.createElement("button");add.className="dayadd";add.type="button";add.title="Choisir ou remplacer le plat du "+dayNames[i];add.setAttribute("aria-label","Choisir un plat pour "+dayNames[i]);add.innerHTML="+";
+var add=document.createElement("a");add.className="dayadd";add.href="#libraryModal";add.style.textDecoration="none";add.title="Choisir ou remplacer le plat du "+dayNames[i];add.setAttribute("aria-label","Choisir un plat pour "+dayNames[i]);add.innerHTML="+";
 add.onclick=(function(x){return function(){selected=x;safeSet("cookSelected",String(x))}})(i);add.setAttribute("onclick","selected="+i+";safeSet('cookSelected','"+i+"')");
 row.appendChild(pill);row.appendChild(b);row.appendChild(add);el.appendChild(row)
 }}
