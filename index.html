@@ -434,6 +434,30 @@ body{padding:28px 30px 42px!important}
 .recipeTop:after{pointer-events:none}
 .recipeEmoji{position:absolute!important;inset:0!important;width:100%;height:100%;display:block!important}
 .libraryPhoto img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* Correctif palettes : toutes les surfaces suivent la palette choisie */
+html,body{background:radial-gradient(ellipse at 50% 0%,var(--panel),var(--bg) 72%)!important;color:var(--ink)!important}
+.card,.bottom .card,.modalPanel,.libraryItem{background:linear-gradient(155deg,var(--panel),var(--bg))!important;border-color:var(--line)!important}
+.datebox,.quickbar,.roundbtn{background:var(--panel)!important;border-color:var(--line)!important;color:var(--ink)!important}
+.cardhead{border-bottom-color:var(--line)!important}
+.woodhead{background:linear-gradient(110deg,var(--accent2),var(--panel) 70%)!important;border-bottom-color:var(--accent)!important}
+.woodhead h2,.cardhead h2{color:var(--ink)!important}
+.tag{background:var(--accent2)!important;color:var(--ink)!important;border-color:var(--accent)!important}
+.mealbutton{background:linear-gradient(100deg,var(--accent2),var(--panel))!important;border-color:var(--line)!important;color:var(--ink)!important}
+.mealbutton.selected{background:var(--accent2)!important;border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)!important}
+.mealLabel,.arrow,.brand strong{color:var(--accent)!important}
+.dayadd,.btn{background:linear-gradient(135deg,var(--accent),var(--accent2))!important;color:var(--ink)!important;border-color:var(--accent)!important}
+.tab.active{background:var(--accent)!important;color:var(--bg)!important}
+.recipeTop{background:linear-gradient(135deg,var(--accent2),var(--panel))!important}
+.stepnum{background:var(--accent)!important;color:var(--bg)!important}
+.addrow input,.libraryTools input,.libraryTools select,.helpContent textarea{background:var(--bg)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.modalClose,.btn.secondary{background:var(--accent2)!important;color:var(--ink)!important;border-color:var(--accent)!important}
+.themechoices{gap:12px!important;align-items:flex-start!important}
+.themechoice{width:102px!important;height:68px!important;min-width:102px!important;border:2px solid rgba(255,255,255,.55)!important;border-radius:12px!important;overflow:hidden!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;padding:5px 3px!important;box-shadow:0 3px 10px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.18)!important}
+.themechoice span{display:block;width:100%;padding:4px 2px;border-radius:6px;background:rgba(0,0,0,.65);color:#fff!important;font-size:10px!important;font-weight:700!important;line-height:1.15;text-align:center;text-shadow:0 1px 2px #000}
+.themechoice.active{outline:3px solid var(--accent)!important;outline-offset:3px!important;border-color:#fff!important;transform:translateY(-2px)}
+.themechoice.active:after{right:4px!important;top:3px!important;background:#fff!important;color:#111!important;z-index:2}
+@media(max-width:650px){.themechoice{width:86px!important;min-width:86px!important;height:62px!important}.themechoice span{font-size:9px!important}}
 </style>
 </head>
 <body>
@@ -612,7 +636,7 @@ function requestWeather(lat,lon,place,isFallback){var url="https://api.open-mete
 function weatherError(msg){document.getElementById("weatherText").innerHTML=msg;document.getElementById("weatherIcon").innerHTML="🌥️"}
 function refreshWeather(){document.getElementById("weatherText").innerHTML="Recherche…";if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(p){requestWeather(p.coords.latitude,p.coords.longitude,"Votre position",false)},function(){requestWeather(48.971,2.204,"Cormeilles-en-Parisis",true)},{enableHighAccuracy:false,timeout:9000,maximumAge:900000})}else{requestWeather(48.971,2.204,"Cormeilles-en-Parisis",true)}}
 var themes=[{name:"Bois & ambre",bg:"#17110e",panel:"#211916",ink:"#fff5e9",muted:"#c0a997",accent:"#f29a32",accent2:"#4b2d1d",line:"#574031"},{name:"Vert forêt",bg:"#101711",panel:"#1c271e",ink:"#f2f6ec",muted:"#b2c0a8",accent:"#9ebc68",accent2:"#34462c",line:"#40533b"},{name:"Bleu nuit",bg:"#101722",panel:"#1b2735",ink:"#eff5ff",muted:"#a8b7c9",accent:"#6bb5e8",accent2:"#29445b",line:"#3a5369"},{name:"Terracotta",bg:"#1b1210",panel:"#2b1d19",ink:"#fff1e8",muted:"#c5a99b",accent:"#df805b",accent2:"#543126",line:"#644638"},{name:"Prune",bg:"#19121b",panel:"#291e2d",ink:"#fff2ff",muted:"#c1a9c5",accent:"#d18bcf",accent2:"#4d3150",line:"#604565"},{name:"Sauge",bg:"#141915",panel:"#222b25",ink:"#f2f5ef",muted:"#b3c0b5",accent:"#8eb6a0",accent2:"#34483c",line:"#485b4d"},{name:"Charbon",bg:"#121212",panel:"#222222",ink:"#f7f4ef",muted:"#b7b0a7",accent:"#e5b75d",accent2:"#453a28",line:"#51483b"},{name:"Lavande & terracotta",bg:"#17131d",panel:"#241d2c",ink:"#f6f0f5",muted:"#bdb0c1",accent:"#c5a6df",accent2:"#49364f",line:"#59445d",terra:"#c9826b"}];
-function applyTheme(n){var p=themes[n]||themes[0],s=document.documentElement.style;s.setProperty("--bg",p.bg);s.setProperty("--panel",p.panel);s.setProperty("--ink",p.ink);s.setProperty("--muted",p.muted);s.setProperty("--accent",p.accent);s.setProperty("--accent2",p.accent2);s.setProperty("--line",p.line);s.setProperty("--terra",p.terra||"#c9826b");safeSet("cookTheme",String(n));var bs=document.getElementsByClassName("themechoice");for(var i=0;i<bs.length;i++)bs[i].className="themechoice"+(i===n?" active":"")}
+function applyTheme(n){var p=themes[n]||themes[0],s=document.documentElement.style;s.setProperty("--bg",p.bg);s.setProperty("--panel",p.panel);s.setProperty("--ink",p.ink);s.setProperty("--muted",p.muted);s.setProperty("--accent",p.accent);s.setProperty("--accent2",p.accent2);s.setProperty("--line",p.line);s.setProperty("--terra",p.terra||p.accent);document.documentElement.setAttribute("data-theme",String(n));safeSet("cookTheme",String(n));var bs=document.getElementsByClassName("themechoice");for(var i=0;i<bs.length;i++){bs[i].className="themechoice"+(i===n?" active":"");bs[i].setAttribute("aria-label",themes[i].name);bs[i].innerHTML="<span>"+themes[i].name+"</span>"}}
 function initThemes(){var el=document.getElementById("themes");for(var i=0;i<themes.length;i++){var b=document.createElement("button");b.className="themechoice";b.title=themes[i].name;b.style.background="linear-gradient(135deg,"+themes[i].accent+","+themes[i].bg+" 80%)";b.onclick=(function(n){return function(){applyTheme(n)}})(i);el.appendChild(b)}var migrated=safeGet("cookThemeLavandeMigrationV2","");var n=parseInt(safeGet("cookTheme","0"),10);if(!migrated){n=7;safeSet("cookThemeLavandeMigrationV2","1")}if(isNaN(n)||n<0||n>=themes.length)n=7;applyTheme(n)}
 try{var savedLunch=JSON.parse(safeGet("cookLunchMeals","null"));if(savedLunch&&savedLunch.length===7)lunchMeals=savedLunch;else{var legacy=JSON.parse(safeGet("cookMeals","null"));if(legacy&&legacy.length===7)lunchMeals=legacy}}catch(e){}
 try{var savedDinner=JSON.parse(safeGet("cookDinnerMeals","null"));if(savedDinner&&savedDinner.length===7)dinnerMeals=savedDinner}catch(e){}
