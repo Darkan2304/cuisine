@@ -426,6 +426,14 @@ body{padding:28px 30px 42px!important}
  .recipeBody{padding:16px!important}
 }
 
+
+/* Photos culinaires pour les recettes */
+.foodthumb{overflow:hidden;padding:0!important;background:#202733!important;border-color:rgba(255,255,255,.14)!important}
+.foodthumb img{display:block;width:100%;height:100%;object-fit:cover}
+.recipeTop{height:210px!important;overflow:hidden;background:#171a20!important}
+.recipeTop:after{pointer-events:none}
+.recipeEmoji{position:absolute!important;inset:0!important;width:100%;height:100%;display:block!important}
+.libraryPhoto img{display:block;width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -522,12 +530,40 @@ function closeRecipeHelp(){document.getElementById("recipeHelpModal").style.disp
 function importChatRecipe(){var raw=document.getElementById("chatRecipeText").value.replace(/\r/g,""),lines=raw.split("\n"),data={name:"",category:"Autres",time:"30 min",serves:"4 personnes",emoji:"🍽️",ingredients:[],steps:[]},section="",i,line,colon;for(i=0;i<lines.length;i++){line=lines[i].replace(/^\s+|\s+$/g,"");if(!line)continue;if(/^Nom\s*:/i.test(line)){data.name=line.replace(/^Nom\s*:/i,"").replace(/^\s+|\s+$/g,"");section="";continue}if(/^Catégorie\s*:/i.test(line)){data.category=line.replace(/^Catégorie\s*:/i,"").replace(/^\s+|\s+$/g,"");section="";continue}if(/^Temps\s*:/i.test(line)){data.time=line.replace(/^Temps\s*:/i,"").replace(/^\s+|\s+$/g,"");section="";continue}if(/^Personnes\s*:/i.test(line)){data.serves=line.replace(/^Personnes\s*:/i,"").replace(/^\s+|\s+$/g,"");if(!/personne/i.test(data.serves))data.serves+=" personnes";section="";continue}if(/^Emoji\s*:/i.test(line)){data.emoji=line.replace(/^Emoji\s*:/i,"").replace(/^\s+|\s+$/g,"");section="";continue}if(/^Ingrédients\s*:/i.test(line)){section="ingredients";continue}if(/^Étapes\s*:/i.test(line)){section="steps";continue}if(section==="ingredients"){line=line.replace(/^[-•*]\s*/,"");if(line)data.ingredients.push(line)}else if(section==="steps"){line=line.replace(/^\d+[.)-]?\s*/,"");if(line)data.steps.push(line)}}if(!data.name||!data.ingredients.length||!data.steps.length){alert("Import impossible. Vérifiez le format : Nom, Ingrédients et Étapes sont obligatoires.");return}recipes.push(data);saveCustomRecipes();setMeal(selected,selectedSlot,recipes.length-1);drawWeek();drawRecipe();document.getElementById("chatRecipeText").value="";closeRecipeHelp();if(document.getElementById("libraryModal").style.display==="block")renderLibrary();alert("Recette importée et enregistrée dans votre bibliothèque !")}
 function openLibrary(){var m=document.getElementById("libraryModal");if(!m){alert("Diagnostic : fenêtre bibliothèque introuvable.");return}m.style.display="block";try{renderLibrary()}catch(e){alert("Diagnostic bibliothèque : "+e.message)}}
 function closeLibrary(){var m=document.getElementById("libraryModal");if(m)m.style.display="none"}
-function renderLibrary(){var grid=document.getElementById("libraryGrid"),q=document.getElementById("recipeSearch").value.toLowerCase(),cat=document.getElementById("recipeCategory").value,html="",i,r,photo;for(i=0;i<recipes.length;i++){r=recipes[i];if(q&&r.name.toLowerCase().indexOf(q)<0)continue;if(cat&&r.category!==cat)continue;photo=r.photo&&/^https:\/\//i.test(r.photo)?'<img src="'+escapeHTML(r.photo)+'" alt="">':escapeHTML(r.emoji||"🍽️");html+='<div class="libraryItem"><div class="libraryPhoto">'+photo+'</div><div class="libraryInfo"><strong>'+escapeHTML(r.name)+'</strong><small>'+escapeHTML(r.category||"Autres")+' · '+escapeHTML(r.time||"")+'</small><div class="libraryButtons"><button class="btn" onclick="useLibraryRecipe('+i+')">Choisir</button>'+(i>=7?'<button class="btn secondary" onclick="editLibraryRecipe('+i+')">Modifier</button><button class="btn secondary" onclick="deleteLibraryRecipe('+i+')">Supprimer</button>':'')+'</div></div></div>'}if(!html)html='<div class="emptyLibrary">Aucune recette ne correspond à votre recherche.</div>';grid.innerHTML=html}
+function renderLibrary(){var grid=document.getElementById("libraryGrid"),q=document.getElementById("recipeSearch").value.toLowerCase(),cat=document.getElementById("recipeCategory").value,html="",i,r,photo;for(i=0;i<recipes.length;i++){r=recipes[i];if(q&&r.name.toLowerCase().indexOf(q)<0)continue;if(cat&&r.category!==cat)continue;photo='<img src="'+escapeHTML(recipePhoto(r))+'" alt="'+escapeHTML(r.name)+'">';html+='<div class="libraryItem"><div class="libraryPhoto">'+photo+'</div><div class="libraryInfo"><strong>'+escapeHTML(r.name)+'</strong><small>'+escapeHTML(r.category||"Autres")+' · '+escapeHTML(r.time||"")+'</small><div class="libraryButtons"><button class="btn" onclick="useLibraryRecipe('+i+')">Choisir</button>'+(i>=7?'<button class="btn secondary" onclick="editLibraryRecipe('+i+')">Modifier</button><button class="btn secondary" onclick="deleteLibraryRecipe('+i+')">Supprimer</button>':'')+'</div></div></div>'}if(!html)html='<div class="emptyLibrary">Aucune recette ne correspond à votre recherche.</div>';grid.innerHTML=html}
 function useLibraryRecipe(n){setMeal(selected,selectedSlot,n);closeLibrary();drawWeek();drawRecipe()}
 function deleteLibraryRecipe(n){if(n<7||recipes[n].specialDefault)return;if(!confirm("Supprimer définitivement « "+recipes[n].name+" » de votre bibliothèque ?"))return;recipes.splice(n,1);for(var i=0;i<7;i++){if(lunchMeals[i]===n)lunchMeals[i]=0;else if(lunchMeals[i]>n)lunchMeals[i]--;if(dinnerMeals[i]===n)dinnerMeals[i]=-1;else if(dinnerMeals[i]>n)dinnerMeals[i]--}if(chickenFriesIndex>n)chickenFriesIndex--;saveCustomRecipes();saveMeals();drawWeek();drawRecipe();renderLibrary()}
 function editLibraryRecipe(n){if(n<7)return;var r=recipes[n],v=prompt("Nom de la recette :",r.name);if(v===null)return;v=v.replace(/^\s+|\s+$/g,"");if(!v)return;var cat=prompt("Catégorie (Entrées, Viandes, Poissons, Pâtes & riz, Légumes, Desserts, Soupes, Autres) :",r.category||"Autres");if(cat===null)return;var time=prompt("Temps de préparation et cuisson :",r.time||"30 min");if(time===null)return;var serves=prompt("Nombre de personnes :",r.serves||"4 personnes");if(serves===null)return;var emoji=prompt("Emoji du plat :",r.emoji||"🍽️");if(emoji===null)return;var photo=prompt("Adresse internet d'une photo (URL https://), facultatif :",r.photo||"");if(photo===null)return;var ing=prompt("Ingrédients, un par ligne :",r.ingredients.join("\n"));if(ing===null)return;var st=prompt("Étapes, une par ligne :",r.steps.join("\n"));if(st===null)return;var a=ing.split(/\r?\n/),b=st.split(/\r?\n/),ia=[],ib=[],i;for(i=0;i<a.length;i++)if(a[i].replace(/^\s+|\s+$/g,""))ia.push(a[i].replace(/^\s+|\s+$/g,""));for(i=0;i<b.length;i++)if(b[i].replace(/^\s+|\s+$/g,""))ib.push(b[i].replace(/^\s+|\s+$/g,""));if(!ia.length||!ib.length){alert("Il faut au moins un ingrédient et une étape.");return}recipes[n]={name:v,category:cat,emoji:emoji,time:time,serves:serves,photo:/^https:\/\//i.test(photo)?photo:"",ingredients:ia,steps:ib};saveCustomRecipes();drawWeek();drawRecipe();renderLibrary()}
 function chooseRecipeForDay(day,slot){selected=day;selectedSlot=slot||"lunch";safeSet("cookSelected",String(day));drawWeek();drawRecipe();openLibrary()}
 function setNoMeal(day,slot){setMeal(day,slot,-1);selected=day;selectedSlot=slot;drawWeek();drawRecipe()}
+function recipePhoto(r){
+if(!r)return "";
+if(r.photo&&/^https:\/\//i.test(r.photo))return r.photo;
+var n=(r.name||"").toLowerCase(),c=(r.category||"").toLowerCase();
+var map=[
+["carbonara","https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=900&auto=format&fit=crop&q=82"],
+["pâtes","https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=900&auto=format&fit=crop&q=82"],
+["salade","https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900&auto=format&fit=crop&q=82"],
+["soupe","https://images.unsplash.com/photo-1547592180-85f173990554?w=900&auto=format&fit=crop&q=82"],
+["poisson","https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=900&auto=format&fit=crop&q=82"],
+["saumon","https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=900&auto=format&fit=crop&q=82"],
+["cabillaud","https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=900&auto=format&fit=crop&q=82"],
+["pizza","https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=900&auto=format&fit=crop&q=82"],
+["wok","https://images.unsplash.com/photo-1512058564366-18510be2db19?w=900&auto=format&fit=crop&q=82"],
+["légumes","https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900&auto=format&fit=crop&q=82"],
+["ratatouille","https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900&auto=format&fit=crop&q=82"],
+["chili","https://images.unsplash.com/photo-1547592180-85f173990554?w=900&auto=format&fit=crop&q=82"],
+["dahl","https://images.unsplash.com/photo-1547592180-85f173990554?w=900&auto=format&fit=crop&q=82"],
+["poulet","https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=900&auto=format&fit=crop&q=82"],
+["dinde","https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=900&auto=format&fit=crop&q=82"],
+["porc","https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=900&auto=format&fit=crop&q=82"]
+];
+for(var i=0;i<map.length;i++)if(n.indexOf(map[i][0])>=0)return map[i][1];
+if(c.indexOf("poisson")>=0)return map[4][1];
+if(c.indexOf("légume")>=0)return map[9][1];
+if(c.indexOf("viande")>=0)return map[13][1];
+return "https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=900&auto=format&fit=crop&q=82";
+}
 function drawWeek(){
 var el=document.getElementById("weekList");el.innerHTML="";
 for(var i=0;i<7;i++){
@@ -542,7 +578,7 @@ btn.onclick=(function(x,y){return function(){selected=x;selectedSlot=y;safeSet("
 var thumb=document.createElement("div");thumb.className="foodthumb";
 var name=document.createElement("div");name.className="mealname";
 var arrow=document.createElement("div");arrow.className="arrow";arrow.innerHTML="›";
-if(n===-1||!recipes[n]){thumb.innerHTML="—";name.innerHTML="Pas de repas";}else{if(recipes[n].photo&&/^https:\/\//i.test(recipes[n].photo)){var img=document.createElement("img");img.src=recipes[n].photo;img.alt="";img.style.width="100%";img.style.height="100%";img.style.objectFit="cover";img.style.borderRadius="8px";thumb.appendChild(img)}else{thumb.innerHTML=escapeHTML(recipes[n].emoji||"🍽️")}name.innerHTML=escapeHTML(recipes[n].name)}
+if(n===-1||!recipes[n]){thumb.innerHTML="—";name.innerHTML="Pas de repas";}else{var img=document.createElement("img");img.src=recipePhoto(recipes[n]);img.alt=recipes[n].name;img.style.width="100%";img.style.height="100%";img.style.objectFit="cover";img.style.borderRadius="8px";thumb.appendChild(img);name.innerHTML=escapeHTML(recipes[n].name)}
 btn.appendChild(thumb);btn.appendChild(name);btn.appendChild(arrow);
 var add=document.createElement("a");add.className="dayadd";add.href="#";add.style.display="flex";add.style.alignItems="center";add.style.justifyContent="center";add.style.textDecoration="none";add.title="Choisir le repas du "+(slot==="lunch"?"midi":"soir");add.setAttribute("aria-label","Choisir un repas pour "+dayNames[i]);add.innerHTML="+";
 add.onclick=(function(x,y){return function(){chooseRecipeForDay(x,y);return false}})(i,slot);
@@ -553,7 +589,7 @@ row.appendChild(pill);row.appendChild(group);el.appendChild(row)
 }}
 function drawRecipe(){
 var n=mealValue(selected,selectedSlot),r=n>=0?recipes[n]:null;
-document.getElementById("recipeEmoji").innerHTML=r?(r.photo&&/^https:\/\//i.test(r.photo)?'<img src="'+escapeHTML(r.photo)+'" style="max-width:100%;max-height:140px;border-radius:12px" alt="">':escapeHTML(r.emoji||"🍽️")):"—";
+document.getElementById("recipeEmoji").innerHTML=r?'<img src="'+escapeHTML(recipePhoto(r))+'" alt="'+escapeHTML(r.name)+'" style="width:100%;height:100%;object-fit:cover;display:block">':"—";
 document.getElementById("recipeTitle").innerHTML=r?escapeHTML(r.name):"Pas de repas prévu";
 document.getElementById("recipeMeta").innerHTML=(selectedSlot==="lunch"?"☀️ Midi":"🌙 Soir")+" · "+dayNames[selected];
 if(!r){document.getElementById("recipeContent").innerHTML='<div class="emptyLibrary">Aucun repas prévu pour ce créneau.</div>';return}
