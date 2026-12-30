@@ -130,7 +130,7 @@ for(var k=0;k<2;k++){
 var slot=k===0?"lunch":"dinner",n=mealValue(i,slot),line=document.createElement("div");line.className="mealLine";
 var label=document.createElement("div");label.className="mealLabel";label.innerHTML=k===0?"Midi":"Soir";
 var btn=document.createElement("button");btn.className="mealbutton"+(selected===i&&selectedSlot===slot?" selected":"");
-btn.onclick=(function(x,y){return function(){selected=x;selectedSlot=y;safeSet("cookSelected",String(x));drawWeek();drawRecipe()}})(i,slot);
+btn.onclick=(function(x,y){return function(){selected=x;selectedSlot=y;safeSet("cookSelected",String(x));safeSet("cookSelectedSlot",y);drawWeek();drawRecipe()}})(i,slot);
 var thumb=document.createElement("div");thumb.className="foodthumb";
 var name=document.createElement("div");name.className="mealname";
 var arrow=document.createElement("div");arrow.className="arrow";arrow.innerHTML="›";
