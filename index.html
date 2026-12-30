@@ -366,14 +366,14 @@ body{padding:28px 30px 42px!important}
  max-width:1540px!important;
  display:grid!important;
  grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr)!important;
- grid-template-areas:"week recipe" "week shopping"!important;
- grid-template-rows:auto auto!important;
+ grid-template-areas:"week right"!important;
+ grid-template-rows:auto!important;
  gap:20px!important;
  align-items:start!important
 }
 .weekCard{grid-area:week!important;grid-column:auto!important;grid-row:auto!important}
-.recipeCard{grid-area:recipe!important;grid-column:auto!important;grid-row:auto!important}
-.shoppingCard{grid-area:shopping!important;grid-column:auto!important;grid-row:auto!important}
+.rightColumn{grid-area:right!important;display:flex!important;flex-direction:column!important;gap:20px!important;min-width:0!important}
+.recipeCard,.shoppingCard{width:100%!important;min-width:0!important;grid-area:auto!important;grid-column:auto!important;grid-row:auto!important}
 .card{border-radius:26px!important;box-shadow:0 24px 70px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.07)!important}
 .cardhead{padding:21px 23px!important;min-height:70px!important}
 .cardhead h2{font-size:18px!important;letter-spacing:-.4px!important}
@@ -406,9 +406,9 @@ body{padding:28px 30px 42px!important}
 .footer{margin-top:18px!important}
 @media(max-width:850px){
  body{padding:18px 16px 28px!important}
- .layout{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"week" "recipe" "shopping"!important;grid-template-rows:auto!important}
- .weekCard,.recipeCard,.shoppingCard{grid-area:auto!important}
- .weekCard{grid-row:auto!important}
+ .layout{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"week" "right"!important;grid-template-rows:auto!important}
+ .weekCard,.rightColumn,.recipeCard,.shoppingCard{grid-area:auto!important}
+ .rightColumn{gap:16px!important}
  .top{grid-template-columns:1fr!important;grid-template-areas:"brand" "controls"!important;gap:14px!important}
  .topbar{width:100%!important;flex-wrap:wrap!important}
  .bottom{grid-template-columns:1fr!important}
@@ -442,6 +442,7 @@ body{padding:28px 30px 42px!important}
 <div class="cardhead woodhead"><h2><span class="chef">♨</span> Mon menu de la semaine</h2><a class="btn" id="openLibraryButton" href="#" onclick="openLibrary();return false" style="display:inline-block;text-decoration:none">📚 Mes recettes</a></div>
 <div class="weeklist" id="weekList"></div>
 </section>
+<div class="rightColumn">
 <section class="card recipeCard">
 <div class="recipeTop"><div class="recipeEmoji" id="recipeEmoji">🍝</div></div>
 <div class="recipeBody"><h2 class="recipeTitle" id="recipeTitle">Pâtes carbonara</h2><div class="recipeMeta" id="recipeMeta">⏱ 25 min · Pour 4 personnes</div>
@@ -454,6 +455,7 @@ body{padding:28px 30px 42px!important}
 <div class="cardhead"><h2>🛒 Liste de courses</h2><span class="tag" id="itemCount">0 article</span></div>
 <div class="shopping"><ul class="shoppingList" id="shoppingList"></ul><div class="addrow"><input id="newItem" placeholder="Ajouter un article"><button class="btn" onclick="addItem()">＋</button></div><button class="btn wide" style="margin-top:11px" onclick="sendShoppingList()">✉ Envoyer par e-mail</button><button class="btn secondary wide" style="margin-top:7px" onclick="clearDone()">Effacer les articles cochés</button><div class="smallnote">L’envoi ouvre votre messagerie avec la liste déjà préparée.</div></div>
 </section>
+</div>
 </main>
 <div class="bottom"><section class="card"><div class="cardhead"><h2>🎨 Ambiance & couleurs</h2><span class="tag">Personnaliser</span></div><div class="themes"><div class="themechoices" id="themes"></div></div></section><div class="card bon">Bon appétit !<br>♡</div></div>
 <div class="footer">Votre carnet de cuisine · Menus, recettes et courses enregistrés sur cet appareil</div>
